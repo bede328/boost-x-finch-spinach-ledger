@@ -61,7 +61,10 @@ for (const entry of posts) {
   canonical.push(url);
 }
 
-const outputDir = join(here, "output");
+// The grader mounts the repository read-only and gives a writable
+// MAKEFUN_OUTPUT_DIR; locally that variable is unset, so fall back to
+// an output/ folder beside this file.
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "output");
 mkdirSync(outputDir, { recursive: true });
 const outputPath = join(outputDir, "posts.json");
 const payload = JSON.stringify({ posts: canonical }, null, 2) + "\n";
