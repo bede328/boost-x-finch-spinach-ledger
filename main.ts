@@ -48,7 +48,11 @@ for (const entry of posts) {
   if (handle !== EXPECTED_HANDLE) {
     fail(`post by @${handle}, expected the single account @${EXPECTED_HANDLE}`);
   }
-  if (BigInt(id) <= 0n) fail(`status id must be positive: ${entry}`);
+  // A quote of a pool post is necessarily newer than the pool floor post
+  // (2134386836470653401 for this bounty), so an older id cannot be one.
+  if (BigInt(id) <= 2134386836470653401n) {
+    fail(`status id ${id} is not newer than the pool floor, cannot quote a pool post`);
+  }
   const url = `https://x.com/${handle}/status/${id}`;
   if (seenUrls.has(url)) fail(`duplicate post URL: ${url}`);
   if (seenIds.has(id)) fail(`duplicate status id: ${id}`);
